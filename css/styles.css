@@ -744,88 +744,204 @@ main {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
+  .hero {
+    gap: 30px;
+    max-width: 1000px;
+  }
+  .hero-content {
+    max-width: 550px;
+  }
+  .profile-image {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    gap: 25px;
+    max-width: 900px;
+  }
+  .hero-title {
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+  }
+  .hero-desc {
+    font-size: 1.25rem;
+  }
+  .profile-image {
+    width: 320px;
+    height: 320px;
+  }
+  .hero-visual::before {
+    width: 380px;
+    height: 380px;
+  }
+  .hero-visual::after {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+@media (max-width: 900px) {
   .hero {
     flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding: 40px 24px;
+  }
+  .hero-content {
+    max-width: 100%;
+    padding-right: 0;
+    transform: none;
+  }
+  .hero-visual {
+    margin-top: 20px;
+  }
+  .profile-image {
+    width: 280px;
+    height: 280px;
+  }
+  .hero-visual::before {
+    width: 320px;
+    height: 320px;
+  }
+  .hero-visual::after {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
     min-height: calc(100vh - 80px);
     padding: 16px 16px 80px;
   }
-
-  .hero-visual {
-    margin-top: 16px;
+  .hero-title {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
   }
-
-  .floating-box {
-    width: 200px;
-    height: 200px;
+  .hero-desc {
+    font-size: 1.1rem;
+    max-width: 100%;
   }
-
+  .profile-image {
+    width: 240px;
+    height: 240px;
+  }
   .nav-menu {
     gap: 20px;
   }
-
   .work-grid {
     grid-template-columns: 1fr;
   }
-
   .page-hero {
     padding: 40px 24px;
   }
-
   .page-hero h1 {
     font-size: 1.8rem;
   }
-
   .content-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
   .contact-container {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-
   .cta-section h2 {
     font-size: 1.5rem;
   }
 }
 
-/* Additional responsive improvements */
-@media (max-width: 1024px) {
-  .hero {
-    height: calc(100vh - 80px);
-    padding: 12px 20px 8px;
-  }
-  .hero-title { font-size: clamp(2.6rem, 5.4vw, 3.9rem); }
-  .hero-desc { font-size: 1.15rem; }
-  .profile-image { width: 340px; height: 340px; }
-}
-
-@media (max-width: 900px) {
-  .nav-menu { gap: 16px; }
-  .hero { gap: 10px; }
-  .hero-visual { margin-top: 34px; }
-}
-
 @media (max-width: 600px) {
-  .nav-container { padding: 0 16px; }
-  .logo { font-size: 1.1rem; }
-  .nav-menu { gap: 12px; font-size: 0.98rem; }
-  .hero { height: calc(100vh - 80px); padding: 16px 16px 10px; }
-  .hero-title { font-size: clamp(2rem, 6.8vw, 2.8rem); white-space: normal; }
-  .hero-desc { font-size: 1.08rem; max-width: 100%; }
-  .profile-image { width: 240px; height: 240px; }
-  .page-content, .projects-showcase { padding: 32px 16px; }
-  .contact-container { grid-template-columns: 1fr; }
+  .nav-container {
+    padding: 0 16px;
+  }
+  .logo {
+    font-size: 1.1rem;
+  }
+  .nav-menu {
+    gap: 12px;
+    font-size: 0.98rem;
+  }
+  .hero {
+    padding: 16px 16px 60px;
+  }
+  .hero-title {
+    font-size: clamp(1.8rem, 6.8vw, 2.8rem);
+    white-space: normal;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+  }
+  .profile-image {
+    width: 200px;
+    height: 200px;
+  }
+  .hero-visual::before {
+    width: 240px;
+    height: 240px;
+  }
+  .hero-visual::after {
+    width: 280px;
+    height: 280px;
+  }
+  .page-content, .projects-showcase {
+    padding: 32px 16px;
+  }
+  .cta-btn {
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+  .hero-desc {
+    font-size: 1rem;
+  }
+  .profile-image {
+    width: 180px;
+    height: 180px;
+  }
+  .hero-visual::before {
+    width: 220px;
+    height: 220px;
+  }
+  .hero-visual::after {
+    width: 260px;
+    height: 260px;
+  }
+  .cta-btn {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-width: 420px) {
-  .hero-title { font-size: 1.6rem; }
-  .cta-btn { padding: 12px 18px; }
-  .profile-image { width: 180px; height: 180px; }
-  .hero-content { text-align: center; }
-  .hero-visual { margin-top: 24px; }
+  .hero {
+    padding: 12px 12px 40px;
+  }
+  .hero-content {
+    text-align: center;
+  }
+  .hero-visual {
+    margin-top: 24px;
+  }
+  .profile-image {
+    width: 160px;
+    height: 160px;
+  }
+  .hero-visual::before {
+    width: 200px;
+    height: 200px;
+  }
+  .hero-visual::after {
+    width: 240px;
+    height: 240px;
+  }
 }
 
 /* Make grids collapse gracefully */
@@ -834,5 +950,59 @@ main {
 }
 
 /* Improve touch targets and spacing on small screens */
-.nav-menu a { padding: 8px 6px; }
-.cta-btn { font-size: 0.95rem; }
+.nav-menu a {
+  padding: 8px 6px;
+}
+
+/* Ensure text doesn't overflow */
+.hero-title, .hero-desc {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Better spacing for mobile */
+@media (max-width: 768px) {
+  .hero-visual {
+    margin-top: 30px;
+  }
+  .bg-decoration, .bg-code-line {
+    font-size: 12px;
+  }
+}
+
+/* Hide background decorations on very small screens */
+@media (max-width: 480px) {
+  .bg-decoration, .bg-code-line {
+    opacity: 0.05;
+    font-size: 10px;
+  }
+}
+
+/* Ensure proper viewport scaling */
+@media (max-width: 320px) {
+  .hero {
+    padding: 8px 8px 30px;
+  }
+  .hero-title {
+    font-size: 1.4rem;
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+  }
+  .profile-image {
+    width: 140px;
+    height: 140px;
+  }
+  .hero-visual::before {
+    width: 180px;
+    height: 180px;
+  }
+  .hero-visual::after {
+    width: 220px;
+    height: 220px;
+  }
+  .cta-btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
