@@ -1,63 +1,51 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | k4rloo24</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f5f7fa;
-            color: #333;
-            text-align: center;
-        }
-        header {
-            background: #31488f;
-            color: white;
-            padding: 40px 20px;
-        }
-        section {
-            max-width: 800px;
-            margin: 40px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        h1, h2 {
-            color: #31488f;
-        }
-        a {
-            color: #31488f;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Hi, I'm Carlo 👋</h1>
-        <p>Welcome to my portfolio website</p>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Carlo — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a class="logo" href="index.html">CC</a>
+        <nav class="nav-menu">
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <section>
-        <h2>About Me</h2>
-        <p>I’m a Computer Science graduate passionate about web development and technology. I enjoy creating responsive and modern websites using HTML, CSS, and JavaScript.</p>
+    <main>
+      <!-- Professional Gradient Overlays -->
+      <div class="professional-overlay overlay-1"></div>
+      <div class="professional-overlay overlay-2"></div>
+      
+      <!-- Sophisticated Geometric Elements -->
+      <div class="geometric-element geo-line-1"></div>
+      <div class="geometric-element geo-line-2"></div>
+      <div class="geometric-element geo-corner"></div>
 
-        <h2>Projects</h2>
-        <ul>
-            <li><a href="#">Personal Portfolio Website</a></li>
-            <li><a href="#">Event Calendar App</a></li>
-            <li><a href="#">Student Management System</a></li>
-        </ul>
+      <section class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title">Hi, <span class="gradient-text">I'm Carlo</span></h1>
+          <p class="hero-desc">I'm a web developer and designer with experience in AI model training. I create digital solutions that not only look great but also think smarter.</p>
+          <a href="projects.html" class="cta-btn">View My Work</a>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/profile.png" alt="Carlo's profile" class="profile-image">
+        </div>
+      </section>
+    </main>
 
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:yourname@email.com">yourname@email.com</a></p>
-    </section>
-</body>
+    <footer class="footer">
+      <p>© <span id="year"></span> Carlo — Crafted with care</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
 </html>
