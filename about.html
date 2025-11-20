@@ -7,6 +7,529 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+      /* Enhanced About Page Styles - Dark Theme */
+      
+      /* Professional Gradient Overlays */
+      .professional-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .overlay-1 {
+        background: linear-gradient(135deg, 
+          rgba(99, 102, 241, 0.03) 0%, 
+          transparent 30%, 
+          transparent 70%, 
+          rgba(236, 72, 153, 0.02) 100%);
+      }
+
+      .overlay-2 {
+        background: radial-gradient(circle at 80% 20%, 
+          rgba(16, 185, 129, 0.02) 0%, 
+          transparent 40%);
+      }
+
+      /* Sophisticated Geometric Elements */
+      .geometric-element {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .geo-line-1 {
+        width: 1px;
+        height: 100vh;
+        background: linear-gradient(to bottom, 
+          transparent 0%, 
+          rgba(99, 102, 241, 0.1) 50%, 
+          transparent 100%);
+        left: 15%;
+        top: 0;
+      }
+
+      .geo-line-2 {
+        width: 100vw;
+        height: 1px;
+        background: linear-gradient(to right, 
+          transparent 0%, 
+          rgba(236, 72, 153, 0.08) 50%, 
+          transparent 100%);
+        top: 25%;
+        left: 0;
+      }
+
+      .geo-corner {
+        width: 120px;
+        height: 120px;
+        border: 1px solid rgba(99, 102, 241, 0.05);
+        border-right: none;
+        border-bottom: none;
+        right: 5%;
+        bottom: 5%;
+        border-radius: 8px 0 0 0;
+      }
+
+      .about-showcase {
+        background: linear-gradient(135deg, #141829 0%, #1a1f35 100%);
+        border-radius: 24px;
+        padding: 3rem 2.5rem;
+        margin: 2rem auto;
+        max-width: 1200px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        gap: 2.5rem;
+        align-items: flex-start;
+        min-height: auto;
+      }
+
+      .about-showcase::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .about-showcase::after {
+        content: '';
+        position: absolute;
+        bottom: -50%;
+        left: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, transparent 70%);
+        animation: float 8s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(180deg); }
+      }
+
+      .about-image-line {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 auto;
+        text-align: center;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .about-profile-img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid var(--surface-light);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        transition: all 0.4s ease;
+        position: relative;
+      }
+
+      .about-profile-img:hover {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        border-color: var(--accent);
+      }
+
+      .about-content-line {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .about-intro-line {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-intro-line h2 {
+        font-family: 'Sora', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .about-intro-line h2::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border-radius: 2px;
+      }
+
+
+
+      .about-description-line p {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--muted);
+        margin: 1.5rem 0;
+      }
+
+      .about-description-line strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .about-skills-line {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .skills-category {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 0;
+      }
+
+      .skill-tags-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .skill-tag {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: var(--text);
+        padding: 0.6rem 1.2rem;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .skill-tag::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+      }
+
+      .skill-tag:hover::before {
+        left: 100%;
+      }
+
+      .skill-tag:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+      }
+
+      .skills-label {
+        font-family: 'Sora', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .skills-label::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border-radius: 1px;
+      }
+
+      .cta-section {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+        color: var(--text);
+        border-radius: 24px;
+        margin: 3rem auto;
+        max-width: 800px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(99, 102, 241, 0.03) 10px,
+          rgba(99, 102, 241, 0.03) 20px
+        );
+        animation: slide 20s linear infinite;
+      }
+
+      @keyframes slide {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+      }
+
+      .cta-section h2 {
+        font-family: 'Sora', sans-serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 2;
+        color: var(--text);
+      }
+
+      .cta-section p {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.1rem;
+        color: var(--muted);
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2.5rem;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 30px;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+      }
+
+      /* Personal Information Section - Premium Card Design */
+      .personal-info {
+        margin-top: 1.5rem;
+        padding: 1.5rem 1.8rem;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.05) 100%);
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        max-width: 300px;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .personal-info::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.4), transparent);
+      }
+
+      .info-title {
+        font-family: 'Sora', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 1rem;
+        text-align: center;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+      }
+
+      .info-title::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border-radius: 1px;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 0.6rem;
+        padding: 0.2rem 0;
+        position: relative;
+      }
+
+      .info-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-label {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 500;
+        min-width: 85px;
+        margin-right: 0.8rem;
+        opacity: 0.9;
+      }
+
+      .info-value {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.8rem;
+        color: var(--text);
+        font-weight: 500;
+        flex: 1;
+        text-align: left;
+        line-height: 1.4;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .about-showcase {
+          padding: 2rem 1.5rem;
+          margin: 1rem;
+        }
+
+        .about-profile-img {
+          width: 150px;
+          height: 150px;
+        }
+
+        .about-intro-line h2 {
+          font-size: 2rem;
+        }
+
+        .about-highlight-line {
+          font-size: 1rem;
+        }
+
+        .skill-tags-line {
+          justify-content: center;
+        }
+
+        .cta-section {
+          padding: 3rem 1.5rem;
+          margin: 1rem;
+        }
+
+        .cta-section h2 {
+          font-size: 1.8rem;
+        }
+
+        .about-showcase {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          padding: 2rem 1.5rem;
+          gap: 2rem;
+        }
+
+        .about-image-line {
+          margin-bottom: 1.5rem;
+        }
+
+        .personal-info {
+          margin: 1rem auto 0;
+          max-width: 240px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .about-showcase {
+          padding: 1.5rem 1rem;
+        }
+
+        .about-profile-img {
+          width: 120px;
+          height: 120px;
+          border: 4px solid var(--surface-light);
+        }
+
+        .about-intro-line h2 {
+          font-size: 1.8rem;
+        }
+
+
+
+        .about-description-line p {
+          font-size: 1rem;
+        }
+
+        .skill-tag {
+          font-size: 0.8rem;
+          padding: 0.5rem 1rem;
+        }
+
+        /* Responsive Personal Info - Mobile */
+        .personal-info {
+          margin-top: 1rem;
+          padding: 1.2rem 1.5rem;
+          max-width: 100%;
+        }
+
+        .info-title {
+          font-size: 0.85rem;
+          margin-bottom: 0.8rem;
+        }
+
+        .info-label {
+          font-size: 0.75rem;
+          min-width: 75px;
+          margin-right: 0.6rem;
+        }
+
+        .info-value {
+          font-size: 0.75rem;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="navbar">
@@ -21,41 +544,99 @@
     </header>
 
     <main>
-      <section class="page-hero">
-        <h1>About Me</h1>
-        <p class="page-subtitle">Designer, developer, and problem solver</p>
-      </section>
+      <!-- Professional Gradient Overlays -->
+      <div class="professional-overlay overlay-1"></div>
+      <div class="professional-overlay overlay-2"></div>
+      
+      <!-- Sophisticated Geometric Elements -->
+      <div class="geometric-element geo-line-1"></div>
+      <div class="geometric-element geo-line-2"></div>
+      <div class="geometric-element geo-corner"></div>
 
-      <section class="page-content">
-        <div class="content-grid">
-          <div>
-            <h2>Who I Am</h2>
-            <p>I'm a product designer and front‑end developer with a passion for creating beautiful, intuitive digital experiences. I bridge the gap between design and engineering, ensuring that every pixel serves a purpose.</p>
-            <p>I believe in simplicity, accessibility, and user-centric design. My approach is to listen, understand, and iterate until we get it right.</p>
+      <section class="about-showcase">
+        <div class="about-image-line">
+          <img src="assets/graduate.jpg" alt="Carlo R. Caburnay" class="about-profile-img">
+          
+          <!-- Personal Information Section -->
+          <div class="personal-info">
+            <h3 class="info-title">Personal Information</h3>
+            <div class="info-item">
+              <span class="info-label">Full Name:</span>
+              <span class="info-value">Carlo R. Caburnay</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Age:</span>
+              <span class="info-value">24 years old</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email:</span>
+              <span class="info-value">caburnayc23@gmail.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Phone:</span>
+              <span class="info-value">+63 967 069 4110</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Location:</span>
+              <span class="info-value">Santa Cruz, Laguna</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Degree:</span>
+              <span class="info-value">Bachelor of Science in Computer Science</span>
+            </div>
           </div>
-
-          <div>
-            <h2>What I Do</h2>
-            <ul style="list-style: none; padding: 0;">
-              <li>✓ Product Design & UX</li>
-              <li>✓ Front-end Development (HTML, CSS, JavaScript)</li>
-              <li>✓ Design Systems & Component Libraries</li>
-              <li>✓ Accessibility & Performance Optimization</li>
-              <li>✓ Responsive Web Design</li>
-            </ul>
+        </div>
+        
+        <div class="about-content-line">
+          <div class="about-intro-line">
+            <h2><span class="gradient-text">About Me</span></h2>
           </div>
-
-          <div>
-            <h2>Skills</h2>
-            <p><strong>Design:</strong> Figma, Sketch, Adobe XD, Wireframing, Prototyping</p>
-            <p><strong>Development:</strong> HTML5, CSS3, JavaScript, React, Git</p>
-            <p><strong>Other:</strong> User Research, Agile, Accessibility (WCAG)</p>
+          
+          <div class="about-description-line">
+            <p>I'm Carlo Caburnay, 24 years old, from Sta. Cruz, Laguna, and a Bachelor of Science in Computer Science graduate from Laguna State Polytechnic University – Sta. Cruz Campus (2025).</p>
+            
+            <p>I am a dedicated Full Stack Web Developer with hands-on experience in creating responsive and functional websites using HTML, CSS, JavaScript, Python, WordPress, and Wix. During my internship at GigGenius IT Solution, I collaborated on various client-focused projects that strengthened my technical and problem-solving skills.</p>
+            
+            <p>In college, my thesis team and I developed an AI chatbot integrated with a facial recognition login system, giving me practical exposure to artificial intelligence and machine-learning concepts. I'm passionate about building modern digital solutions and continuously improving my craft.</p>
+            
+            <p>When I'm not coding, you'll usually find me playing games — whether it's RPG, MOBA, or FPS titles. I also enjoy playing the drums at our church, which helps me stay creative and balanced outside of work.</p>
+          </div>
+          
+          <div class="about-skills-line">
+            <div class="skills-category">
+              <span class="skills-label">Technical Skills:</span>
+              <div class="skill-tags-line">
+                <span class="skill-tag" data-skill="frontend">HTML5</span>
+                <span class="skill-tag" data-skill="frontend">CSS3</span>
+                <span class="skill-tag" data-skill="frontend">JavaScript</span>
+                <span class="skill-tag" data-skill="backend">Python</span>
+                <span class="skill-tag" data-skill="backend">Flask</span>
+                <span class="skill-tag" data-skill="database">MySQL</span>
+                <span class="skill-tag" data-skill="tools">Git</span>
+                <span class="skill-tag" data-skill="ai">TensorFlow</span>
+                <span class="skill-tag" data-skill="ai">OpenCV</span>
+              </div>
+            </div>
+            <div class="skills-category">
+              <span class="skills-label">Personal Skills:</span>
+              <div class="skill-tags-line">
+                <span class="skill-tag" data-skill="soft">Problem Solving</span>
+                <span class="skill-tag" data-skill="soft">Team Leadership</span>
+                <span class="skill-tag" data-skill="soft">Communication</span>
+                <span class="skill-tag" data-skill="soft">Time Management</span>
+                <span class="skill-tag" data-skill="soft">Adaptability</span>
+                <span class="skill-tag" data-skill="soft">Critical Thinking</span>
+                <span class="skill-tag" data-skill="soft">Creativity</span>
+                <span class="skill-tag" data-skill="soft">Collaboration</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="cta-section">
-        <h2>Let's Work Together</h2>
+        <h2>Let's Build Something Amazing Together</h2>
+        <p>I'm always interested in new opportunities and collaborations. Whether you have a project in mind or just want to connect, I'd love to hear from you!</p>
         <a href="contact.html" class="cta-btn">Get In Touch</a>
       </section>
     </main>
@@ -65,5 +646,40 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script>
+      // Enhanced skill tag interactions
+      document.addEventListener('DOMContentLoaded', function() {
+        const skillTags = document.querySelectorAll('.skill-tag');
+        
+        skillTags.forEach(tag => {
+          tag.addEventListener('click', function() {
+            // Add a subtle animation
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              this.style.transform = 'translateY(-2px)';
+            }, 100);
+          });
+          
+          // Add hover effect
+          tag.addEventListener('mouseenter', function() {
+            this.style.animationDelay = Math.random() * 0.5 + 's';
+          });
+        });
+        
+        // Animate skill tags on page load
+        skillTags.forEach((tag, index) => {
+          tag.style.opacity = '0';
+          tag.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            tag.style.transition = 'all 0.5s ease';
+            tag.style.opacity = '1';
+            tag.style.transform = 'translateY(0)';
+          }, index * 100);
+        });
+        
+
+      });
+    </script>
   </body>
 </html>
